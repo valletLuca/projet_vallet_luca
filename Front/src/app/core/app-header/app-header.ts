@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { SIGN_IN_PATH } from '../../features/auth/guards/auth.guard';
-import { AuthService } from '../../features/auth/services/auth.service';
+import { Logout } from '../../features/auth/store/auth.actions';
+import { AuthState } from '../../features/auth/store/auth.state';
 
 export const APP_BRAND = {
   name: 'Sillage',
@@ -16,14 +18,15 @@ export const APP_BRAND = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppHeader {
-  private readonly authService = inject(AuthService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
 
   protected readonly brand = APP_BRAND;
-  protected readonly currentUser = this.authService.currentUser;
+  protected readonly isAuthenticated = this.store.selectSignal(AuthState.isAuthenticated);
+  protected readonly username = this.store.selectSignal(AuthState.username);
 
   logout(): void {
-    this.authService.logout();
+    this.store.dispatch(new Logout());
     this.router.navigate([SIGN_IN_PATH]);
   }
 }
