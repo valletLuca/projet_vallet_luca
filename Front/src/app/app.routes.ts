@@ -1,10 +1,12 @@
 import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { authGuard, SIGN_IN_PATH } from './features/auth/guards/auth.guard';
 import { guestGuard, HOME_PATH } from './features/auth/guards/guest.guard';
-import { AuthService } from './features/auth/services/auth.service';
+import { AuthState } from './features/auth/store/auth.state';
 
-const landingPage = () => (inject(AuthService).currentUser() ? HOME_PATH : SIGN_IN_PATH);
+const landingPage = () =>
+  inject(Store).selectSnapshot(AuthState.isAuthenticated) ? HOME_PATH : SIGN_IN_PATH;
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: landingPage },

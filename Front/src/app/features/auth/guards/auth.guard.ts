@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { CanMatchFn, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { Store } from '@ngxs/store';
+import { AuthState } from '../store/auth.state';
 
 export const SIGN_IN_PATH = '/connexion';
 export const REDIRECT_PARAM = 'redirectTo';
@@ -11,10 +12,10 @@ export const REDIRECT_PARAM = 'redirectTo';
  * Le visiteur est renvoyé vers la connexion, qui le ramènera ensuite à l'adresse demandée.
  */
 export const authGuard: CanMatchFn = (_route, segments) => {
-  const authService = inject(AuthService);
+  const store = inject(Store);
   const router = inject(Router);
 
-  if (authService.currentUser()) {
+  if (store.selectSnapshot(AuthState.isAuthenticated)) {
     return true;
   }
   const requestedUrl = `/${segments.map(({ path }) => path).join('/')}`;

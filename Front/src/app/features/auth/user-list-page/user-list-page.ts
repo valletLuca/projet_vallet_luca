@@ -10,12 +10,14 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { ConfirmDialog } from '../../../shared/ui/confirm-dialog/confirm-dialog';
 import { PageState } from '../../../shared/ui/page-state/page-state';
 import { SIGN_IN_PATH } from '../guards/auth.guard';
 import { User, userFullName } from '../models/user.model';
-import { AuthService } from '../services/auth.service';
 import { UserService } from '../services/user.service';
+import { Logout } from '../store/auth.actions';
+import { AuthState } from '../store/auth.state';
 
 type LoadStatus = 'loading' | 'ready' | 'error';
 
@@ -28,12 +30,12 @@ type LoadStatus = 'loading' | 'ready' | 'error';
 })
 export class UserListPage implements OnInit {
   private readonly userService = inject(UserService);
-  private readonly authService = inject(AuthService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly fullName = userFullName;
-  protected readonly currentUser = this.authService.currentUser;
+  protected readonly currentUser = this.store.selectSignal(AuthState.user);
   protected readonly status = signal<LoadStatus>('loading');
   protected readonly users = signal<User[]>([]);
   protected readonly countLabel = computed(() => {
@@ -86,7 +88,7 @@ export class UserListPage implements OnInit {
       .subscribe({
         next: () => {
           if (user.id === this.currentUser()?.id) {
-            this.authService.logout();
+            this.store.dispatch(new Logout());
             this.router.navigate([SIGN_IN_PATH]);
           }
           this.users.update((list) => list.filter((u) => u.id !== user.id));

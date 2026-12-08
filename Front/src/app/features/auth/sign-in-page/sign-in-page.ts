@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { finalize } from 'rxjs';
 import { SignInForm } from '../components/sign-in-form/sign-in-form';
 import { REDIRECT_PARAM } from '../guards/auth.guard';
 import { HOME_PATH } from '../guards/guest.guard';
 import { SignInError, SignInErrorReason, SignInRequest } from '../models/user.model';
 import { AuthService } from '../services/auth.service';
+import { Login } from '../store/auth.actions';
 
 @Component({
   selector: 'app-sign-in-page',
@@ -16,6 +18,7 @@ import { AuthService } from '../services/auth.service';
 })
 export class SignInPage {
   private readonly authService = inject(AuthService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
@@ -40,7 +43,10 @@ export class SignInPage {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: () => this.router.navigateByUrl(this.redirectUrl()),
+        next: (user) => {
+          this.store.dispatch(new Login(user));
+          this.router.navigateByUrl(this.redirectUrl());
+        },
         error: (error: SignInError) => this.error.set(error.reason),
       });
   }

@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
-import { catchError, Observable, tap, throwError } from 'rxjs';
+import { inject, Injectable } from '@angular/core';
+import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import {
   SignInError,
@@ -11,17 +11,12 @@ import {
 } from '../models/user.model';
 import { UserService } from './user.service';
 
-const SESSION_STORAGE_KEY = 'sillage.user';
-
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly userService = inject(UserService);
 
   private readonly usersUrl = `${environment.apiUrl}/users`;
-  private readonly session = signal<User | null>(readStoredUser());
-
-  readonly currentUser = this.session.asReadonly();
 
   signUp(request: SignUpRequest): Observable<User> {
     return this.userService
@@ -29,19 +24,11 @@ export class AuthService {
       .pipe(catchError((error: unknown) => throwError(() => toSignUpError(error))));
   }
 
+  /** Vérifie les identifiants auprès de l'API. La session est ouverte par l'action `Login`. */
   signIn(request: SignInRequest): Observable<User> {
-    return this.http.post<User>(`${this.usersUrl}/login`, request).pipe(
-      tap((user) => {
-        this.session.set(user);
-        writeStoredUser(user);
-      }),
-      catchError((error: unknown) => throwError(() => toSignInError(error))),
-    );
-  }
-
-  logout(): void {
-    this.session.set(null);
-    writeStoredUser(null);
+    return this.http
+      .post<User>(`${this.usersUrl}/login`, request)
+      .pipe(catchError((error: unknown) => throwError(() => toSignInError(error))));
   }
 }
 
@@ -69,24 +56,4 @@ function toSignInError(error: unknown): SignInError {
     }
   }
   return new SignInError('server');
-}
-
-function readStoredUser(): User | null {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) ?? 'null') as User | null;
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredUser(user: User | null): void {
-  try {
-    if (user) {
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
-    } else {
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-    }
-  } catch {
-    return;
-  }
 }
