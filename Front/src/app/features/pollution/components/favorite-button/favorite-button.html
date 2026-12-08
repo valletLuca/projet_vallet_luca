@@ -1,0 +1,19 @@
+<button
+  type="button"
+  class="favorite"
+  [class.favorite--labelled]="appearance() === 'labelled'"
+  [class.favorite--active]="isFavorite()"
+  [class.favorite--pop]="popping()"
+  [attr.aria-pressed]="isFavorite()"
+  [attr.aria-label]="appearance() === 'icon' ? 'Favori : ' + pollution().title : null"
+  [title]="actionLabel()"
+  (click)="toggle()"
+  (animationend)="popping.set(false)"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9z" />
+  </svg>
+  @if (appearance() === 'labelled') {
+    <span>{{ isFavorite() ? 'Dans mes favoris' : 'Ajouter aux favoris' }}</span>
+  }
+</button>

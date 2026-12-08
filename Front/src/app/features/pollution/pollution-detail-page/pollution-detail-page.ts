@@ -10,9 +10,12 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { Subscription } from 'rxjs';
+import { RemoveFavorite } from '../../../core/states/favorites/favorites.actions';
 import { ConfirmDialog } from '../../../shared/ui/confirm-dialog/confirm-dialog';
 import { PageState } from '../../../shared/ui/page-state/page-state';
+import { FavoriteButton } from '../components/favorite-button/favorite-button';
 import { PollutionRecap } from '../components/pollution-recap/pollution-recap';
 import { Pollution } from '../models/pollution.model';
 import { PollutionService } from '../services/pollution.service';
@@ -28,7 +31,7 @@ const SAVED_MESSAGES: Record<SavedState, string> = {
 
 @Component({
   selector: 'app-pollution-detail-page',
-  imports: [RouterLink, ConfirmDialog, PageState, PollutionRecap],
+  imports: [RouterLink, ConfirmDialog, FavoriteButton, PageState, PollutionRecap],
   templateUrl: './pollution-detail-page.html',
   styleUrl: './pollution-detail-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,6 +40,7 @@ export class PollutionDetailPage implements OnChanges {
   @Input({ required: true }) id!: string;
 
   private readonly pollutionService = inject(PollutionService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private request?: Subscription;
@@ -95,6 +99,7 @@ export class PollutionDetailPage implements OnChanges {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
+          this.store.dispatch(new RemoveFavorite(pollution.id));
           this.confirmingDelete.set(false);
           this.router.navigate(['/pollutions']);
         },

@@ -1,0 +1,98 @@
+:host {
+  display: inline-flex;
+}
+
+.favorite {
+  // Ambre assez foncé pour garder un contraste de 3:1 sur fond blanc.
+  --favorite-color: #dc6803;
+
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--color-muted);
+  background: rgb(255 255 255 / 0.92);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(16 24 40 / 0.1);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    transition: fill 0.2s var(--ease);
+  }
+
+  &:hover {
+    color: var(--favorite-color);
+    border-color: var(--favorite-color);
+  }
+
+  &:focus-visible {
+    outline: none;
+    color: var(--favorite-color);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--favorite-color) 22%, transparent);
+  }
+
+  &--active {
+    color: var(--favorite-color);
+    border-color: color-mix(in srgb, var(--favorite-color) 45%, transparent);
+
+    svg {
+      fill: currentColor;
+    }
+  }
+
+  &--pop svg {
+    animation: favorite-pop 0.35s var(--ease);
+  }
+
+  &--labelled {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    height: 48px;
+    padding: 0 20px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+    background: transparent;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+
+    svg {
+      color: var(--color-muted);
+    }
+
+    &:hover {
+      color: var(--color-text);
+      background: var(--color-bg);
+      border-color: var(--color-border);
+    }
+
+    &.favorite--active svg,
+    &:hover svg {
+      color: var(--favorite-color);
+    }
+  }
+}
+
+@keyframes favorite-pop {
+  40% {
+    transform: scale(1.3);
+  }
+}

@@ -10,6 +10,8 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
+import { RemoveFavorite } from '../../../core/states/favorites/favorites.actions';
 import { ConfirmDialog } from '../../../shared/ui/confirm-dialog/confirm-dialog';
 import { PageState } from '../../../shared/ui/page-state/page-state';
 import { PollutionBreakdown } from '../components/pollution-breakdown/pollution-breakdown';
@@ -50,6 +52,7 @@ const VIEW_STORAGE_KEY = 'sillage.pollutions.view';
 })
 export class PollutionListPage implements OnInit {
   private readonly pollutionService = inject(PollutionService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -143,6 +146,7 @@ export class PollutionListPage implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
+          this.store.dispatch(new RemoveFavorite(pollution.id));
           this.pollutions.update((list) => list.filter((p) => p.id !== pollution.id));
           this.notice.set(`« ${pollution.title} » a été supprimé.`);
           this.activeId.set(null);

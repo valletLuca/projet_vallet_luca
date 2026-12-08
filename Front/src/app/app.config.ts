@@ -11,6 +11,7 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from 
 import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 import { provideStore } from '@ngxs/store';
 import { routes } from './app.routes';
+import { FAVORITES_STATE_TOKEN, FavoritesState } from './core/states/favorites/favorites.state';
 import { AUTH_STATE_TOKEN, AuthState } from './features/auth/store/auth.state';
 
 registerLocaleData(localeFr);
@@ -25,8 +26,11 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
     ),
     provideHttpClient(),
-    // La session est conservée dans le localStorage pour survivre à un rechargement de la page.
-    provideStore([AuthState], withNgxsStoragePlugin({ keys: [AUTH_STATE_TOKEN] })),
+    // La session et les favoris sont conservés dans le localStorage pour survivre à un rechargement.
+    provideStore(
+      [AuthState, FavoritesState],
+      withNgxsStoragePlugin({ keys: [AUTH_STATE_TOKEN, FAVORITES_STATE_TOKEN] }),
+    ),
     { provide: LOCALE_ID, useValue: 'fr' },
   ],
 };

@@ -4,6 +4,7 @@ import { Store } from '@ngxs/store';
 import { SIGN_IN_PATH } from '../../features/auth/guards/auth.guard';
 import { Logout } from '../../features/auth/store/auth.actions';
 import { AuthState } from '../../features/auth/store/auth.state';
+import { FavoritesState } from '../states/favorites/favorites.state';
 
 export const APP_BRAND = {
   name: 'Sillage',
@@ -24,6 +25,7 @@ export class AppHeader {
   protected readonly brand = APP_BRAND;
   protected readonly isAuthenticated = this.store.selectSignal(AuthState.isAuthenticated);
   protected readonly username = this.store.selectSignal(AuthState.username);
+  protected readonly favoritesCount = this.store.selectSignal(FavoritesState.countFavorites);
 
   logout(): void {
     this.store.dispatch(new Logout());
