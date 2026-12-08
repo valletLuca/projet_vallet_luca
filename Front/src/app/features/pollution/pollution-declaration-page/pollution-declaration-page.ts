@@ -10,7 +10,9 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { Observable } from 'rxjs';
+import { UpdateFavorite } from '../../../core/states/favorites/favorites.actions';
 import { PageState } from '../../../shared/ui/page-state/page-state';
 import { StepperHeader } from '../../../shared/ui/stepper-header/stepper-header';
 import { PollutionForm } from '../components/pollution-form/pollution-form';
@@ -32,6 +34,7 @@ export class PollutionDeclarationPage implements OnChanges {
   @Input() id?: string;
 
   private readonly pollutionService = inject(PollutionService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -93,7 +96,10 @@ export class PollutionDeclarationPage implements OnChanges {
     this.saving.set(true);
     this.saveError.set(null);
     request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (pollution) => this.router.navigate(['/pollutions', pollution.id], { state: { saved } }),
+      next: (pollution) => {
+        this.store.dispatch(new UpdateFavorite(pollution));
+        this.router.navigate(['/pollutions', pollution.id], { state: { saved } });
+      },
       error: () => {
         this.saveError.set("L'enregistrement a échoué. Vérifiez votre connexion puis réessayez.");
         this.saving.set(false);

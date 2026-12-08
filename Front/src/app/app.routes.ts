@@ -17,6 +17,13 @@ export const routes: Routes = [
       import('./features/pollution/pollution.routes').then((m) => m.POLLUTION_ROUTES),
   },
   {
+    path: 'favoris',
+    title: 'Mes favoris · Sillage',
+    canMatch: [authGuard],
+    loadComponent: () =>
+      import('./features/favorites/favorites-page/favorites-page').then((m) => m.FavoritesPage),
+  },
+  {
     path: 'utilisateurs',
     title: 'Utilisateurs · Sillage',
     canMatch: [authGuard],

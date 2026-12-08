@@ -41,17 +41,20 @@
               </p>
             </div>
 
-            <button
-              type="button"
-              class="entry__delete"
-              [attr.aria-label]="'Supprimer « ' + pollution.title + ' »'"
-              title="Supprimer"
-              (click)="remove.emit(pollution)"
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M2.5 4.5h11M6.5 7.5v4M9.5 7.5v4M3.5 4.5l.7 8.1a1.5 1.5 0 001.5 1.4h4.6a1.5 1.5 0 001.5-1.4l.7-8.1M6 4.5V2.5h4v2" />
-              </svg>
-            </button>
+            <div class="entry__actions">
+              <app-favorite-button [pollution]="pollution" />
+              <button
+                type="button"
+                class="entry__delete"
+                [attr.aria-label]="'Supprimer « ' + pollution.title + ' »'"
+                title="Supprimer"
+                (click)="remove.emit(pollution)"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2.5 4.5h11M6.5 7.5v4M9.5 7.5v4M3.5 4.5l.7 8.1a1.5 1.5 0 001.5 1.4h4.6a1.5 1.5 0 001.5-1.4l.7-8.1M6 4.5V2.5h4v2" />
+                </svg>
+              </button>
+            </div>
           </li>
         }
       </ol>

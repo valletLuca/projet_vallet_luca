@@ -24,6 +24,18 @@
           Signalements
         </a>
         <a
+          class="header__link header__favorites"
+          routerLink="/favoris"
+          routerLinkActive="header__link--active"
+          ariaCurrentWhenActive="page"
+        >
+          Favoris
+          <span class="header__badge" [class.header__badge--empty]="!favoritesCount()">
+            {{ favoritesCount() }}
+            <span class="visually-hidden">{{ favoritesCount() > 1 ? 'signalements' : 'signalement' }}</span>
+          </span>
+        </a>
+        <a
           class="header__link"
           routerLink="/utilisateurs"
           routerLinkActive="header__link--active"

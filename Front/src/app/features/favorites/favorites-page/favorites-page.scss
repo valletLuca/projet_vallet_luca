@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.favorites-page {
+  max-width: 1120px;
+  min-height: calc(100dvh - 65px);
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+
+  @media (max-width: 480px) {
+    padding: 24px 16px 48px;
+  }
+}
+
+.favorites-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.favorites-page__title {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.favorites-page__subtitle {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.favorites-page__clear {
+  color: var(--color-danger);
+
+  &:hover {
+    background: var(--color-danger-soft);
+  }
+}
+
+.favorites-page__count {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

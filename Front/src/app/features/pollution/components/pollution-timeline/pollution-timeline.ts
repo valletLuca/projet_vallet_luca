@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
 import { HighlightPollutionDirective } from '../../../../shared/directives/highlight-pollution.directive';
 import { PollutionLevelPipe } from '../../../../shared/pipes/pollution-level.pipe';
 import { Pollution, pollutionTypeLabel, PollutionType } from '../../models/pollution.model';
+import { FavoriteButton } from '../favorite-button/favorite-button';
 
 interface MonthGroup {
   month: string;
@@ -19,7 +20,14 @@ interface MonthGroup {
 
 @Component({
   selector: 'app-pollution-timeline',
-  imports: [DatePipe, DecimalPipe, RouterLink, PollutionLevelPipe, HighlightPollutionDirective],
+  imports: [
+    DatePipe,
+    DecimalPipe,
+    RouterLink,
+    FavoriteButton,
+    PollutionLevelPipe,
+    HighlightPollutionDirective,
+  ],
   templateUrl: './pollution-timeline.html',
   styleUrl: './pollution-timeline.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

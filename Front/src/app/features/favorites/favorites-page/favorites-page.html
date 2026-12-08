@@ -1,0 +1,45 @@
+<main class="favorites-page">
+  <header class="favorites-page__header">
+    <div>
+      <h1 class="favorites-page__title">Mes favoris</h1>
+      <p class="favorites-page__subtitle">
+        Les signalements que vous suivez, conservés sur cet appareil.
+      </p>
+    </div>
+    @if (count()) {
+      <button type="button" class="btn btn--ghost btn--sm favorites-page__clear" (click)="askClear()">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2.5 4.5h11M6.5 7.5v4M9.5 7.5v4M3.5 4.5l.7 8.1a1.5 1.5 0 001.5 1.4h4.6a1.5 1.5 0 001.5-1.4l.7-8.1M6 4.5V2.5h4v2" />
+        </svg>
+        Vider tous mes favoris
+      </button>
+    }
+  </header>
+
+  @if (favorites().length) {
+    <p class="favorites-page__count" aria-live="polite">{{ countLabel() }}</p>
+    <ul class="grid">
+      @for (pollution of favorites(); track pollution.id) {
+        <li>
+          <app-pollution-card [pollution]="pollution" [deletable]="false" />
+        </li>
+      }
+    </ul>
+  } @else {
+    <app-page-state
+      heading="Aucun favori enregistré"
+      message="Touchez l'étoile d'un signalement pour l'épingler ici et suivre son évolution."
+    >
+      <a class="btn btn--primary" routerLink="/pollutions">Parcourir les signalements</a>
+    </app-page-state>
+  }
+</main>
+
+<app-confirm-dialog
+  heading="Vider tous vos favoris ?"
+  [message]="clearMessage()"
+  confirmLabel="Vider mes favoris"
+  [open]="confirmingClear()"
+  (confirmed)="confirmClear()"
+  (dismissed)="confirmingClear.set(false)"
+/>
